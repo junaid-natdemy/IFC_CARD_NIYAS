@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Obsidian Executive — Centralized Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --brand-midnight-black: #08090b;
+  --brand-soft-white: #f5f3ef;
+  --brand-champagne-gold: #c6a76a;
+
+  /* Semantic Surfaces (Dark-First) */
+  --bg-primary: var(--brand-midnight-black);
+  --bg-elevated: #0f1115;
+  --bg-subtle: #15181e;
+
+  /* Semantic Typography Colors */
+  --text-primary: var(--brand-soft-white);
+  --text-secondary: #b4b0a8;
+  --text-muted: #78756e;
+
+  /* Semantic Accent & Borders */
+  --accent-primary: var(--brand-champagne-gold);
+  --accent-hover: #d3b882;
+  --accent-muted: rgba(198, 167, 106, 0.14);
+  --border-subtle: rgba(245, 243, 239, 0.08);
+  --border-strong: rgba(245, 243, 239, 0.16);
+  --border-accent: rgba(198, 167, 106, 0.28);
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Motion Timing */
+  --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 500ms;
+}
