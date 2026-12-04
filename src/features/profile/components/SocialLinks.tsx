@@ -127,7 +127,7 @@ export function SocialLinks({ socials }: SocialLinksProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-wrap items-center justify-start gap-6 pt-1"
+      className="flex w-full items-center gap-2 pt-1 sm:gap-2.5"
     >
       {socials.map((item) => {
         const Icon = PLATFORM_ICONS[item.platform];
@@ -138,13 +138,13 @@ export function SocialLinks({ socials }: SocialLinksProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.label}
-            className="group inline-flex min-h-11 items-center gap-2 text-xs text-secondary/65 transition-colors duration-200 hover:text-accent sm:min-h-8"
+            className="group inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-soft-white/10 bg-background/40 px-2 text-xs text-secondary/75 transition-colors duration-200 hover:border-accent/55 hover:bg-surface/60 hover:text-accent sm:h-10 sm:flex-auto sm:px-2.5"
           >
             <Icon
               className="h-4 w-4 shrink-0 transition-colors duration-200 group-hover:text-accent sm:h-3.5 sm:w-3.5"
               aria-hidden={true}
             />
-            <span className="hidden border-b border-transparent pb-0.5 tracking-[0.03em] transition-colors duration-200 group-hover:border-accent/50 sm:inline">
+            <span className="hidden tracking-[0.03em] transition-colors duration-200 sm:inline">
               {item.label}
             </span>
           </a>

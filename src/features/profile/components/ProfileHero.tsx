@@ -121,7 +121,7 @@ export function ProfileHero({ profile = ACTIVE_PROFILE }: ProfileHeroProps) {
           </div>
 
           {/* Left-Anchored Editorial Identity & Controls */}
-          <div className="relative z-20 max-w-xl space-y-7 pb-2">
+          <div className="relative z-20 w-full max-w-xl space-y-7 pb-2">
             <ProfileIdentity
               eyebrow={profile.eyebrow}
               firstName={profile.firstName}
