@@ -2,17 +2,24 @@
 
 import { motion, MotionConfig } from "motion/react";
 import { GoldWaveBackdrop } from "@/components/ui/GoldWaveBackdrop";
-import { ABOUT_CONTENT } from "@/data/about";
+import { ACTIVE_PROFILE } from "@/data/profile";
+import type { DigitalCardProfile } from "@/types";
 import { AboutExpertise } from "./AboutExpertise";
 import { AboutHeader } from "./AboutHeader";
 import { AboutQuote } from "./AboutQuote";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  profile?: DigitalCardProfile;
+}
+
+export function AboutSection({ profile = ACTIVE_PROFILE }: AboutSectionProps) {
+  const { about, fullName } = profile;
+
   return (
     <MotionConfig reducedMotion="user">
       <section
         id="about"
-        aria-label="About Athish Ulleri"
+        aria-label={`About ${fullName}`}
         className="relative overflow-hidden border-t border-soft-white/[0.06] bg-[#08090B] py-14 sm:py-18 md:py-20 lg:py-24"
       >
         {/* Restrained architectural tonal variation — low-contrast obsidian depth */}
@@ -37,11 +44,11 @@ export function AboutSection() {
             {/* Primary Narrative (7 columns) */}
             <div className="space-y-5 md:col-span-7">
               <AboutHeader
-                sectionIndex={ABOUT_CONTENT.sectionIndex}
-                sectionLabel={ABOUT_CONTENT.sectionLabel}
-                headingLineOne={ABOUT_CONTENT.headingLineOne}
-                headingLineTwoPrefix={ABOUT_CONTENT.headingLineTwoPrefix}
-                headingEmphasis={ABOUT_CONTENT.headingEmphasis}
+                sectionIndex={about.sectionIndex}
+                sectionLabel={about.sectionLabel}
+                headingLineOne={about.headingLineOne}
+                headingLineTwoPrefix={about.headingLineTwoPrefix}
+                headingEmphasis={about.headingEmphasis}
               />
 
               <motion.p
@@ -55,22 +62,22 @@ export function AboutSection() {
                 }}
                 className="max-w-[48ch] text-[14px] leading-[1.75] text-secondary sm:text-[15px] lg:text-[15.5px] lg:leading-[1.8]"
               >
-                {ABOUT_CONTENT.biography}
+                {about.biography}
               </motion.p>
             </div>
 
             {/* Working Philosophy Statement (5 columns) */}
             <div className="md:col-span-5 md:pb-0.5">
               <AboutQuote
-                label={ABOUT_CONTENT.philosophyLabel}
-                quote={ABOUT_CONTENT.quote}
-                signature={ABOUT_CONTENT.signature}
+                label={about.philosophyLabel}
+                quote={about.quote}
+                signature={fullName}
               />
             </div>
           </div>
 
           {/* Three-Column Expertise Strip */}
-          <AboutExpertise items={ABOUT_CONTENT.expertise} />
+          <AboutExpertise items={about.expertise} />
         </div>
       </section>
     </MotionConfig>

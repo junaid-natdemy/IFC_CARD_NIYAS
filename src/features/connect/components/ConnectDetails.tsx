@@ -1,11 +1,16 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { motion } from "motion/react";
-import type { BusinessProfile } from "@/types";
+import type { BusinessProfile, SocialPlatform } from "@/types";
 
 interface ConnectDetailsProps {
   profile: BusinessProfile;
+}
+
+interface IconProps {
+  className?: string;
+  "aria-hidden"?: boolean;
 }
 
 interface ContactRowItem {
@@ -14,16 +19,13 @@ interface ContactRowItem {
   value?: string;
   href?: string;
   external?: boolean;
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  icon: React.ComponentType<IconProps>;
 }
 
 function LinkedInMark({
   className,
   "aria-hidden": ariaHidden = true,
-}: {
-  className?: string;
-  "aria-hidden"?: boolean;
-}) {
+}: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -42,13 +44,32 @@ function LinkedInMark({
   );
 }
 
+function InstagramMark({
+  className,
+  "aria-hidden": ariaHidden = true,
+}: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden={ariaHidden}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
 function GitHubMark({
   className,
   "aria-hidden": ariaHidden = true,
-}: {
-  className?: string;
-  "aria-hidden"?: boolean;
-}) {
+}: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -66,10 +87,16 @@ function GitHubMark({
   );
 }
 
-export function ConnectDetails({ profile }: ConnectDetailsProps) {
-  const linkedin = profile.socials.find((s) => s.platform === "linkedin");
-  const github = profile.socials.find((s) => s.platform === "github");
+const SOCIAL_ROW_ICONS: Partial<
+  Record<SocialPlatform, React.ComponentType<IconProps>>
+> = {
+  linkedin: LinkedInMark,
+  instagram: InstagramMark,
+  github: GitHubMark,
+  website: Globe,
+};
 
+export function ConnectDetails({ profile }: ConnectDetailsProps) {
   const rows: ContactRowItem[] = [];
 
   if (profile.contact.email) {
@@ -87,30 +114,20 @@ export function ConnectDetails({ profile }: ConnectDetailsProps) {
       id: "phone",
       label: "Phone",
       value: profile.contact.phone,
-      href: `tel:${profile.contact.phone}`,
+      href: `tel:${profile.contact.phone.replace(/\s+/g, "")}`,
       icon: Phone,
     });
   }
 
-  if (linkedin) {
+  for (const social of profile.socials) {
+    const icon = SOCIAL_ROW_ICONS[social.platform] ?? Globe;
     rows.push({
-      id: "linkedin",
-      label: linkedin.label,
-      value: linkedin.handle,
-      href: linkedin.url,
+      id: social.platform,
+      label: social.label,
+      value: social.handle,
+      href: social.url,
       external: true,
-      icon: LinkedInMark,
-    });
-  }
-
-  if (github) {
-    rows.push({
-      id: "github",
-      label: github.label,
-      value: github.handle,
-      href: github.url,
-      external: true,
-      icon: GitHubMark,
+      icon,
     });
   }
 

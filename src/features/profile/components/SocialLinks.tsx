@@ -127,7 +127,7 @@ export function SocialLinks({ socials }: SocialLinksProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-wrap items-center justify-between gap-2 pt-1 sm:justify-start sm:gap-6"
+      className="flex flex-wrap items-center justify-start gap-6 pt-1"
     >
       {socials.map((item) => {
         const Icon = PLATFORM_ICONS[item.platform];

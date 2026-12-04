@@ -1,10 +1,10 @@
 import { BRAND_COLORS, THEME_NAME } from "./theme";
 
 export const SITE_CONFIG = {
-  name: "Obsidian Executive",
-  tagline: "Premium NFC Digital Business Card",
+  name: "Athish Ulleri",
+  tagline: "Project Manager & Team Lead — NFC Digital Business Card",
   description:
-    "Luxury digital business card platform engineered for executive presence and instant NFC/QR contact sharing.",
+    "Executive NFC digital business card for Athish Ulleri — Project Manager and Team Lead across full-stack development, DevOps, cloud computing, networking, and system design.",
   theme: THEME_NAME,
   themeColor: BRAND_COLORS.midnightBlack,
 } as const;

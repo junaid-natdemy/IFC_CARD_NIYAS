@@ -2,22 +2,34 @@
 
 import { MotionConfig } from "motion/react";
 import { GoldWaveBackdrop } from "@/components/ui/GoldWaveBackdrop";
-import { CONNECT_CONTENT } from "@/data/connect";
-import { DEMO_PROFILE } from "@/data/profile";
+import { ACTIVE_PROFILE } from "@/data/profile";
+import type { DigitalCardProfile } from "@/types";
 import { ConnectDetails } from "./ConnectDetails";
 import { ConnectFooter } from "./ConnectFooter";
 import { ConnectIntro } from "./ConnectIntro";
 
-export function ConnectSection() {
-  const whatsappHref = DEMO_PROFILE.contact.whatsapp
-    ? `https://wa.me/${DEMO_PROFILE.contact.whatsapp.replace(/[^0-9]/g, "")}`
+interface ConnectSectionProps {
+  profile?: DigitalCardProfile;
+}
+
+export function ConnectSection({
+  profile = ACTIVE_PROFILE,
+}: ConnectSectionProps) {
+  const { connectSection } = profile;
+
+  const whatsappHref = profile.contact.whatsapp
+    ? `https://wa.me/${profile.contact.whatsapp.replace(/[^0-9]/g, "")}`
     : undefined;
+
+  const roleSummary = profile.secondaryRole
+    ? `${profile.jobTitle} · ${profile.secondaryRole}`
+    : profile.jobTitle;
 
   return (
     <MotionConfig reducedMotion="user">
       <section
         id="connect"
-        aria-label="Connect with Athish Ulleri"
+        aria-label={`Connect with ${profile.fullName}`}
         className="relative overflow-hidden border-t border-soft-white/[0.06] bg-[#08090B] pb-8 pt-16 sm:pb-10 sm:pt-20 lg:pb-12 lg:pt-28"
       >
         {/* Subtle Champagne-Gold Architectural Waves (Lower Edge & Upper Right) */}
@@ -36,32 +48,32 @@ export function ConnectSection() {
             {/* Left Column: Heading, Invitation & CTAs */}
             <div className="lg:col-span-6 lg:pr-12 xl:pr-16">
               <ConnectIntro
-                sectionIndex={CONNECT_CONTENT.sectionIndex}
-                sectionLabel={CONNECT_CONTENT.sectionLabel}
-                headingLineOne={CONNECT_CONTENT.headingLineOne}
-                headingEmphasis={CONNECT_CONTENT.headingEmphasis}
-                invitation={CONNECT_CONTENT.invitation}
+                sectionIndex={connectSection.sectionIndex}
+                sectionLabel={connectSection.sectionLabel}
+                headingLineOne={connectSection.headingLineOne}
+                headingEmphasis={connectSection.headingEmphasis}
+                invitation={connectSection.invitation}
                 whatsappHref={whatsappHref}
-                whatsappLabel={CONNECT_CONTENT.whatsappCtaLabel}
-                bookingUrl={DEMO_PROFILE.contact.bookingUrl}
-                scheduleLabel={CONNECT_CONTENT.scheduleCtaLabel}
+                whatsappLabel={connectSection.whatsappCtaLabel}
+                bookingUrl={profile.contact.bookingUrl}
+                scheduleLabel={connectSection.scheduleCtaLabel}
               />
             </div>
 
             {/* Right Column: Direct Contact Rows with Vertical Separator */}
             <div className="lg:col-span-6 lg:border-l lg:border-soft-white/10 lg:pl-12 xl:pl-16">
-              <ConnectDetails profile={DEMO_PROFILE} />
+              <ConnectDetails profile={profile} />
             </div>
           </div>
 
           {/* Closing Executive Footer */}
           <ConnectFooter
-            initials={DEMO_PROFILE.initials}
-            fullName={DEMO_PROFILE.fullName}
-            jobTitle={DEMO_PROFILE.jobTitle}
-            copyrightYear={CONNECT_CONTENT.copyrightYear}
-            copyrightName={CONNECT_CONTENT.copyrightName}
-            socials={DEMO_PROFILE.socials}
+            initials={profile.initials}
+            fullName={profile.fullName}
+            roleSummary={roleSummary}
+            copyrightYear={connectSection.copyrightYear}
+            copyrightName={profile.fullName}
+            socials={profile.socials}
           />
         </div>
       </section>

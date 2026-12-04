@@ -8,6 +8,7 @@ export type {
   BusinessProfile,
   BusinessService,
   ContactChannels,
+  DigitalCardProfile,
   SocialLink,
   SocialPlatform,
 } from "./profile";

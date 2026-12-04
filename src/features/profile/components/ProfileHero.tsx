@@ -2,16 +2,21 @@
 
 import { MotionConfig } from "motion/react";
 import Image from "next/image";
-import { DEMO_PROFILE, PROFILE_NAV_ITEMS } from "@/data/profile";
+import { ACTIVE_PROFILE, PROFILE_NAV_ITEMS } from "@/data/profile";
+import type { DigitalCardProfile } from "@/types";
 import { ProfileActions } from "./ProfileActions";
 import { ProfileHeader } from "./ProfileHeader";
 import { ProfileIdentity } from "./ProfileIdentity";
 import { ProfileImage } from "./ProfileImage";
 import { SocialLinks } from "./SocialLinks";
 
-export function ProfileHero() {
+interface ProfileHeroProps {
+  profile?: DigitalCardProfile;
+}
+
+export function ProfileHero({ profile = ACTIVE_PROFILE }: ProfileHeroProps) {
   const portraitSrc =
-    DEMO_PROFILE.avatarUrl ?? "/Athish in Timeless Business Elegance (1).png";
+    profile.avatarUrl ?? "/Athish in Timeless Business Elegance (1).png";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -68,7 +73,7 @@ export function ProfileHero() {
 
         {/* Discreet Top Navigation */}
         <ProfileHeader
-          initials={DEMO_PROFILE.initials}
+          initials={profile.initials}
           navItems={PROFILE_NAV_ITEMS}
           activeId="profile"
         />
@@ -78,26 +83,28 @@ export function ProfileHero() {
           <div className="mx-auto w-full max-w-[460px]">
             <ProfileImage
               src={portraitSrc}
-              alt={`${DEMO_PROFILE.fullName} — ${DEMO_PROFILE.jobTitle}`}
+              alt={`${profile.fullName} — ${profile.jobTitle}`}
               variant="mobile"
             />
 
             <div className="relative z-20 -mt-8 w-full space-y-5">
               <ProfileIdentity
-                firstName={DEMO_PROFILE.firstName}
-                lastName={DEMO_PROFILE.lastName}
-                jobTitle={DEMO_PROFILE.jobTitle}
-                company={DEMO_PROFILE.company}
-                bio={DEMO_PROFILE.bio}
+                eyebrow={profile.eyebrow}
+                firstName={profile.firstName}
+                lastName={profile.lastName}
+                jobTitle={profile.jobTitle}
+                secondaryRole={profile.secondaryRole}
+                company={profile.company}
+                bio={profile.bio}
               />
 
               <ProfileActions
-                firstName={DEMO_PROFILE.firstName}
-                lastName={DEMO_PROFILE.lastName}
-                profile={DEMO_PROFILE}
+                firstName={profile.firstName}
+                lastName={profile.lastName}
+                profile={profile}
               />
 
-              <SocialLinks socials={DEMO_PROFILE.socials} />
+              <SocialLinks socials={profile.socials} />
             </div>
           </div>
         </div>
@@ -108,7 +115,7 @@ export function ProfileHero() {
           <div className="pointer-events-none absolute bottom-0 right-[2%] z-10 xl:right-[5%]">
             <ProfileImage
               src={portraitSrc}
-              alt={`${DEMO_PROFILE.fullName} — ${DEMO_PROFILE.jobTitle}`}
+              alt={`${profile.fullName} — ${profile.jobTitle}`}
               variant="desktop"
             />
           </div>
@@ -116,20 +123,22 @@ export function ProfileHero() {
           {/* Left-Anchored Editorial Identity & Controls */}
           <div className="relative z-20 max-w-xl space-y-7 pb-2">
             <ProfileIdentity
-              firstName={DEMO_PROFILE.firstName}
-              lastName={DEMO_PROFILE.lastName}
-              jobTitle={DEMO_PROFILE.jobTitle}
-              company={DEMO_PROFILE.company}
-              bio={DEMO_PROFILE.bio}
+              eyebrow={profile.eyebrow}
+              firstName={profile.firstName}
+              lastName={profile.lastName}
+              jobTitle={profile.jobTitle}
+              secondaryRole={profile.secondaryRole}
+              company={profile.company}
+              bio={profile.bio}
             />
 
             <ProfileActions
-              firstName={DEMO_PROFILE.firstName}
-              lastName={DEMO_PROFILE.lastName}
-              profile={DEMO_PROFILE}
+              firstName={profile.firstName}
+              lastName={profile.lastName}
+              profile={profile}
             />
 
-            <SocialLinks socials={DEMO_PROFILE.socials} />
+            <SocialLinks socials={profile.socials} />
           </div>
         </div>
       </section>

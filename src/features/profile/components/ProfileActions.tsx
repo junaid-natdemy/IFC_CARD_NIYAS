@@ -30,7 +30,7 @@ export function ProfileActions({
     : undefined;
 
   const phoneHref = profile.contact.phone
-    ? `tel:${profile.contact.phone}`
+    ? `tel:${profile.contact.phone.replace(/\s+/g, "")}`
     : undefined;
 
   const emailHref = profile.contact.email

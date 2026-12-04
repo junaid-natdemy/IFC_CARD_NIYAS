@@ -4,7 +4,7 @@ import type { SocialLink, SocialPlatform } from "@/types";
 interface ConnectFooterProps {
   initials: string;
   fullName: string;
-  jobTitle: string;
+  roleSummary: string;
   copyrightYear: number;
   copyrightName: string;
   socials: SocialLink[];
@@ -86,7 +86,7 @@ const FOOTER_ICONS: Partial<Record<SocialPlatform, React.ComponentType<IconProps
 export function ConnectFooter({
   initials,
   fullName,
-  jobTitle,
+  roleSummary,
   copyrightYear,
   copyrightName,
   socials,
@@ -109,7 +109,7 @@ export function ConnectFooter({
           />
           <div className="space-y-0.5">
             <p className="text-sm font-medium text-foreground">{fullName}</p>
-            <p className="text-xs text-muted">{jobTitle}</p>
+            <p className="text-xs text-muted">{roleSummary}</p>
           </div>
         </div>
 

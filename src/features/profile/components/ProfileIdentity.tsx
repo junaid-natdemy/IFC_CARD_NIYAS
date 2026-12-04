@@ -3,20 +3,26 @@
 import { motion } from "motion/react";
 
 interface ProfileIdentityProps {
+  eyebrow?: string;
   firstName: string;
   lastName: string;
   jobTitle: string;
-  company: string;
+  secondaryRole?: string;
+  company?: string;
   bio?: string;
 }
 
 export function ProfileIdentity({
+  eyebrow = "Digital Business Card",
   firstName,
   lastName,
   jobTitle,
+  secondaryRole,
   company,
   bio,
 }: ProfileIdentityProps) {
+  const subRole = secondaryRole ?? company;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -28,7 +34,7 @@ export function ProfileIdentity({
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="h-px w-6 bg-accent/75" />
         <p className="text-xs font-medium tracking-[0.14em] text-accent/95">
-          Digital Business Card
+          {eyebrow}
         </p>
       </div>
 
@@ -37,24 +43,26 @@ export function ProfileIdentity({
         {firstName} {lastName}
       </h1>
 
-      {/* Designation & Practice Hierarchy */}
+      {/* Designation & Secondary Role Hierarchy */}
       <div className="space-y-1">
         <p className="text-[15px] font-medium tracking-[0.01em] text-foreground/95 sm:text-base lg:text-[17px]">
           {jobTitle}
         </p>
-        <p className="text-[13px] font-normal tracking-[0.02em] text-accent/90 sm:text-sm">
-          {company}
-        </p>
+        {subRole ? (
+          <p className="text-[13px] font-normal tracking-[0.02em] text-accent/90 sm:text-sm">
+            {subRole}
+          </p>
+        ) : null}
       </div>
 
-      {/* Subtle Rule & Concise 2–3 Line Statement */}
+      {/* Subtle Rule & Concise Professional Statement */}
       {bio ? (
         <div className="pt-1.5">
           <span
             aria-hidden="true"
             className="mb-3.5 block h-px w-8 bg-accent/45"
           />
-          <p className="max-w-[44ch] text-[13.5px] leading-[1.68] text-secondary sm:text-[15px] sm:leading-[1.72]">
+          <p className="max-w-[46ch] text-[13.5px] leading-[1.68] text-secondary sm:text-[15px] sm:leading-[1.72]">
             {bio}
           </p>
         </div>

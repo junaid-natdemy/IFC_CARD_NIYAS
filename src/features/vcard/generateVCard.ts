@@ -22,17 +22,24 @@ export function buildVCardContent({
   lastName,
   profile,
 }: VCardInput): string {
+  const fullTitle = profile.secondaryRole
+    ? `${profile.jobTitle} | ${profile.secondaryRole}`
+    : profile.jobTitle;
+
   const lines: string[] = [
     "BEGIN:VCARD",
     "VERSION:3.0",
     `N:${escapeVCardValue(lastName)};${escapeVCardValue(firstName)};;;`,
     `FN:${escapeVCardValue(profile.fullName)}`,
-    `ORG:${escapeVCardValue(profile.company)}`,
-    `TITLE:${escapeVCardValue(profile.jobTitle)}`,
+    `TITLE:${escapeVCardValue(fullTitle)}`,
   ];
 
+  if (profile.company) {
+    lines.push(`ORG:${escapeVCardValue(profile.company)}`);
+  }
+
   if (profile.contact.phone) {
-    lines.push(`TEL;TYPE=CELL,VOICE:${profile.contact.phone}`);
+    lines.push(`TEL;TYPE=CELL,VOICE:${profile.contact.phone.replace(/\s+/g, "")}`);
   }
 
   if (profile.contact.email) {

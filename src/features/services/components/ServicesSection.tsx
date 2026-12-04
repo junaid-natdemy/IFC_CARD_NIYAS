@@ -1,7 +1,8 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
-import { SERVICES_CONTENT } from "@/data/services";
+import { ACTIVE_PROFILE } from "@/data/profile";
+import type { DigitalCardProfile } from "@/types";
 import { ServiceCard } from "./ServiceCard";
 import { ServicesHeader } from "./ServicesHeader";
 import { ServicesWaveBackdrop } from "./ServicesWaveBackdrop";
@@ -9,7 +10,15 @@ import { ServicesWaveBackdrop } from "./ServicesWaveBackdrop";
 const MOBILE_STICKY_BASE_TOP = 84;
 const MOBILE_STICKY_STEP = 14;
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  profile?: DigitalCardProfile;
+}
+
+export function ServicesSection({
+  profile = ACTIVE_PROFILE,
+}: ServicesSectionProps) {
+  const { servicesSection } = profile;
+
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -30,17 +39,17 @@ export function ServicesSection() {
             {/* Left Column: Editorial Heading & Introduction */}
             <div className="lg:col-span-4">
               <ServicesHeader
-                sectionIndex={SERVICES_CONTENT.sectionIndex}
-                sectionLabel={SERVICES_CONTENT.sectionLabel}
-                headingLineOne={SERVICES_CONTENT.headingLineOne}
-                headingEmphasis={SERVICES_CONTENT.headingEmphasis}
-                introduction={SERVICES_CONTENT.introduction}
+                sectionIndex={servicesSection.sectionIndex}
+                sectionLabel={servicesSection.sectionLabel}
+                headingLineOne={servicesSection.headingLineOne}
+                headingEmphasis={servicesSection.headingEmphasis}
+                introduction={servicesSection.introduction}
               />
             </div>
 
             {/* Mobile Sticky Card Deck (< sm) */}
             <div className="flex flex-col gap-10 pb-4 sm:hidden">
-              {SERVICES_CONTENT.services.map((service, index) => (
+              {servicesSection.services.map((service, index) => (
                 <ServiceCard
                   key={service.id}
                   service={service}
@@ -56,7 +65,7 @@ export function ServicesSection() {
 
             {/* Tablet & Desktop 2×2 Service Capabilities Grid (sm+) */}
             <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:col-span-8 lg:gap-5">
-              {SERVICES_CONTENT.services.map((service, index) => (
+              {servicesSection.services.map((service, index) => (
                 <ServiceCard key={service.id} service={service} order={index} />
               ))}
             </div>

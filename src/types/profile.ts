@@ -1,6 +1,9 @@
+import type { AboutSectionContent } from "./about";
+import type { ConnectSectionContent } from "./connect";
+import type { ServicesSectionContent } from "./services";
+
 /**
- * Shared domain types for future NFC digital business card profiles.
- * Pure TypeScript contracts — no runtime implementation or database coupling.
+ * Shared domain types for NFC digital business card profiles.
  */
 
 export type SocialPlatform =
@@ -37,7 +40,8 @@ export interface BusinessProfile {
   slug: string;
   fullName: string;
   jobTitle: string;
-  company: string;
+  secondaryRole?: string;
+  company?: string;
   headline?: string;
   bio?: string;
   location?: string;
@@ -46,4 +50,14 @@ export interface BusinessProfile {
   socials: SocialLink[];
   services: BusinessService[];
   isActive: boolean;
+}
+
+export interface DigitalCardProfile extends BusinessProfile {
+  initials: string;
+  eyebrow: string;
+  firstName: string;
+  lastName: string;
+  about: Omit<AboutSectionContent, "signature">;
+  servicesSection: ServicesSectionContent;
+  connectSection: Omit<ConnectSectionContent, "copyrightName">;
 }
