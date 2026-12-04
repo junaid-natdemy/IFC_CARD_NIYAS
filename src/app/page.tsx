@@ -1,4 +1,5 @@
 import { ExecutiveWaveLoader } from "@/components/layout/ExecutiveWaveLoader";
+import { ProfileJsonLd } from "@/components/seo/ProfileJsonLd";
 import { ACTIVE_PROFILE } from "@/data/profile";
 import { AboutSection } from "@/features/about";
 import { ConnectSection } from "@/features/connect";
@@ -8,6 +9,7 @@ import { ServicesSection } from "@/features/services";
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col bg-background">
+      <ProfileJsonLd profile={ACTIVE_PROFILE} />
       <ExecutiveWaveLoader
         initials={ACTIVE_PROFILE.initials}
         fullName={ACTIVE_PROFILE.fullName}

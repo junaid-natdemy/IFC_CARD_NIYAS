@@ -7,7 +7,8 @@ const envSchema = z.object({
   NEXT_PUBLIC_APP_URL: z
     .string()
     .url()
-    .default("http://localhost:3000"),
+    .default("https://nfc-card-athish.vercel.app")
+    .transform((url) => url.replace(/\/+$/, "")),
 });
 
 export const env = envSchema.parse({
