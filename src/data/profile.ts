@@ -44,6 +44,22 @@ export const ACTIVE_PROFILE: DigitalCardProfile = {
       handle: "@athish_ulleri",
       url: "https://www.instagram.com/athish_ulleri/",
     },
+    {
+      platform: "github",
+      label: "GitHub",
+      handle: "github.com",
+      url: "https://github.com",
+    },
+    {
+      platform: "youtube",
+      label: "YouTube",
+      url: "https://youtube.com",
+    },
+    {
+      platform: "x",
+      label: "X",
+      url: "https://x.com",
+    },
   ],
   services: [],
   isActive: true,

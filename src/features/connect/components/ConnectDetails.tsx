@@ -87,6 +87,12 @@ function GitHubMark({
   );
 }
 
+const CONNECT_SOCIAL_PLATFORMS: readonly SocialPlatform[] = [
+  "linkedin",
+  "instagram",
+  "github",
+];
+
 const SOCIAL_ROW_ICONS: Partial<
   Record<SocialPlatform, React.ComponentType<IconProps>>
 > = {
@@ -119,7 +125,9 @@ export function ConnectDetails({ profile }: ConnectDetailsProps) {
     });
   }
 
-  for (const social of profile.socials) {
+  for (const platform of CONNECT_SOCIAL_PLATFORMS) {
+    const social = profile.socials.find((s) => s.platform === platform);
+    if (!social) continue;
     const icon = SOCIAL_ROW_ICONS[social.platform] ?? Globe;
     rows.push({
       id: social.platform,
