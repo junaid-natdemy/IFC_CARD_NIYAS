@@ -43,29 +43,23 @@ export function ProfileIdentity({
         {firstName} {lastName}
       </h1>
 
-      {/* Designation & Secondary Role Hierarchy */}
-      <div className="space-y-1">
-        <p className="text-[15px] font-medium tracking-[0.01em] text-foreground/95 sm:text-base lg:text-[17px]">
+      {/* Authoritative Designation & Secondary Role Lockup */}
+      <div className="border-l-2 border-accent pl-3.5 sm:pl-4">
+        <p className="text-[18px] font-semibold leading-tight tracking-[0.015em] text-foreground sm:text-[20px] lg:text-[22px]">
           {jobTitle}
         </p>
         {subRole ? (
-          <p className="text-[13px] font-normal tracking-[0.02em] text-accent/90 sm:text-sm">
+          <p className="mt-1 text-[11.5px] font-medium uppercase tracking-[0.22em] text-accent sm:text-xs">
             {subRole}
           </p>
         ) : null}
       </div>
 
-      {/* Subtle Rule & Concise Professional Statement */}
+      {/* Concise Professional Statement */}
       {bio ? (
-        <div className="pt-1.5">
-          <span
-            aria-hidden="true"
-            className="mb-3.5 block h-px w-8 bg-accent/45"
-          />
-          <p className="max-w-[46ch] text-[13.5px] leading-[1.68] text-secondary sm:text-[15px] sm:leading-[1.72]">
-            {bio}
-          </p>
-        </div>
+        <p className="max-w-[46ch] pt-1 text-[13.5px] leading-[1.68] text-secondary sm:text-[15px] sm:leading-[1.72]">
+          {bio}
+        </p>
       ) : null}
     </motion.div>
   );
