@@ -78,7 +78,7 @@ export const ACTIVE_PROFILE: DigitalCardProfile = {
         id: "full-stack",
         index: "01",
         title: "Full-Stack",
-        subtitle: "Web & Backend",
+        subtitle: "Web, Mobile & Backend",
         icon: "development",
       },
       {
@@ -109,7 +109,7 @@ export const ACTIVE_PROFILE: DigitalCardProfile = {
         id: "full-stack-development",
         index: "01",
         title: "Full-Stack Development",
-        description: "Frontend and backend application development.",
+        description: "Frontend, backend and mobile application development.",
         imageSrc: "/images/service-web.jpg",
         imageAlt: "Dark luxury studio laptop representing full-stack engineering",
       },
