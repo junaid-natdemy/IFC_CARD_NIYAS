@@ -7,7 +7,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_APP_URL: z
     .string()
     .url()
-    .default("https://nfc-card-athish.vercel.app")
+    .default("https://www.athishulleri.me")
     .transform((url) => url.replace(/\/+$/, "")),
 });
 
